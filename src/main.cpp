@@ -2,22 +2,22 @@
 #define trigPin 9
 #define echoPin 10
 void setup() {
-// write your initialization code here
     pinMode(trigPin, OUTPUT);
     pinMode(echoPin, INPUT);
+    Serial.begin(9600);
 }
 
 void loop() {
-// write your code here
-    digitalWrite(trigPin, LOW);
+    // write your code here
+    digitalWrite(trigPin,LOW);
     delayMicroseconds(2);
-    digitalWrite(trigPin, HIGH);
+    digitalWrite(echoPin,HIGH);
     delayMicroseconds(10);
-    digitalWrite(trigPin, LOW);
-    long duration = pulseIn(echoPin, HIGH);
+    digitalWrite(trigPin,LOW);
+    long duration = pulseIn(echoPin,HIGH);
     long distance = duration * 0.034/2;
-    serial.print("didtance: ");
-    serial.println(distance);
-    serial.println(" cm");
+    Serial.print("Distance : ");
+    Serial.println(distance);
+    Serial.println(" cm");
     delay(1000);
 }
